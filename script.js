@@ -28,18 +28,17 @@ var painelDados = {
         "Middle School": {
             imagem: "middle-school.jpg",
             titulo: "Middle School — The Last Time I Saw You",
-            texto: "Eulália, uma garota quieta e internamente tímida encontra sua alma extrovertida durante uma viagem à casa de interior de um familiar. \n \n Havia se mudado para terminar os últimos anos do seu ensino médio no Instituto Santa Amália, onde participa como bolsista o caro de cuidadora da biblioteca. \n \n Mas, durante as noites em que arruma as prateleiras, ela conheçe um garoto particularmente estranho e tão familiar que atingiu sua alma mais profundamente do que qualquer acontecimento em sua vida."
+            texto:
+                "Eulália, a quiet and inwardly shy girl, discovers her extroverted side during a trip to a relative's countryside home. \n\n She had moved away to finish the final years of high school at Instituto Santa Amália, where she attends on a scholarship in exchange for working as the library caretaker. \n \n However, during the nights spent organizing the shelves, she meets a particularly strange boy, one who feels so familiar that he touches her soul more deeply than anything else in her life ever has."
+                
+                
+                "Eulália, uma garota quieta e internamente tímida encontra sua alma extrovertida durante uma viagem à casa de interior de um familiar. \n \n Havia se mudado para terminar os últimos anos do seu ensino médio no Instituto Santa Amália, onde participa como bolsista o caro de cuidadora da biblioteca. \n \n Mas, durante as noites em que arruma as prateleiras, ela conheçe um garoto particularmente estranho e tão familiar que atingiu sua alma mais profundamente do que qualquer acontecimento em sua vida."
         },
         "CEO": {
             imagem: "ceo.jpg",
             titulo: "CEO — Sometimes, The Fate Is Unjust",
-            texto: "Após longos anos, Eulália havia se tornado alguém que sua antiga 'eu' não reconheceria, mas que agora havia se enraizado profundamente em seu ser. \n \n Herdou a empresa de seu avô no lugar da mãe após a morte de ambos, e enterrou seu coração junto dos caixões sete palmos abaixo do solo. \n \n Porã, uma sombra a muito esquecida, reaparece diante de si, mas não em seu coração como antes."
+            texto: "After many years, Eulália had become someone her former self would hardly recognize, yet someone who had now taken deep root within her very being. \n \n She inherited her grandfather's company instead of her mother, following the deaths of both, and buried her heart alongside their coffins, seven feet beneath the ground. \n \n Porã, a shadow long forgotten, reappears before her, but no longer in her heart as he once did."
         },
-        "CamGirl": {
-            imagem: "au/camgirl.jpg",
-            titulo: "CamGirl — When The Life Gives You Lemons",
-            texto: "Escreva aqui as informações do AU CamGirl."
-        }
     },
 
     // ----------------------------------------
