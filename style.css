@@ -438,10 +438,11 @@ button:hover {
 
 
 /* ========================================
-   ABA DESIGN INFO'S
+   ABAS COM PAINEL (AU'S E DESIGN INFO'S)
+   Botões à esquerda, texto no meio, imagem à direita
 ======================================== */
 
-#DesignInfos {
+.aba-painel {
     /* Largura da imagem fixa à direita */
     --design-largura: 240px;
 }
@@ -450,14 +451,14 @@ button:hover {
 /* A aba ocupa exatamente a altura da caixa branca:
    assim a caixa não rola, só a coluna de botões */
 
-#DesignInfos.ativa {
+.aba-painel.ativa {
     height: 100cqh;
 }
 
 
-/* Botões à esquerda, imagem à direita */
+/* Botões à esquerda, texto no meio, imagem à direita */
 
-#designLayout {
+.painel-layout {
     display: flex;
     align-items: stretch;
 
@@ -468,7 +469,7 @@ button:hover {
 
 /* Caixa por fora da coluna: segura os degradês fixos */
 
-#designMenuWrap {
+.painel-menu-wrap {
     position: relative;
 
     display: flex;
@@ -485,7 +486,7 @@ button:hover {
 
 /* Coluna de botões: única parte com rolagem */
 
-#designMenu {
+.painel-menu {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -504,27 +505,27 @@ button:hover {
 
 /* Esconde a barra de rolagem (Chrome, Safari, Edge) */
 
-#designMenu::-webkit-scrollbar {
+.painel-menu::-webkit-scrollbar {
     display: none;
 }
 
 /* Impede que os botões diminuam de tamanho */
 
-#designMenu button {
+.painel-menu button {
     flex-shrink: 0;
 }
 
-/* Botão do personagem que está aberto */
+/* Botão que está aberto */
 
-#designMenu button.selecionado {
+.painel-menu button.selecionado {
     background-color: #ffa8d3;
 }
 
 
 /* Degradês de rolagem: topo e base da coluna de botões */
 
-#designMenuWrap::before,
-#designMenuWrap::after {
+.painel-menu-wrap::before,
+.painel-menu-wrap::after {
     content: "";
 
     position: absolute;
@@ -545,31 +546,32 @@ button:hover {
 
 /* Degradê de cima (0.55 = opacidade: menor = mais transparente) */
 
-#designMenuWrap::before {
+.painel-menu-wrap::before {
     top: 0;
     background: linear-gradient(to bottom, rgba(255, 168, 211, 0.55), transparent);
 }
 
 /* Degradê de baixo */
 
-#designMenuWrap::after {
+.painel-menu-wrap::after {
     bottom: 0;
     background: linear-gradient(to top, rgba(255, 168, 211, 0.55), transparent);
 }
 
 /* Aparecem quando ainda há o que rolar naquela direção */
 
-#designMenuWrap.tem-topo::before {
+.painel-menu-wrap.tem-topo::before {
     opacity: 1;
 }
 
-#designMenuWrap.tem-base::after {
+.painel-menu-wrap.tem-base::after {
     opacity: 1;
 }
+
 
 /* Texto no meio: ocupa o espaço entre os botões e a imagem */
 
-#designTexto {
+.painel-texto {
     flex: 1;
     min-width: 0;
 
@@ -597,14 +599,14 @@ button:hover {
 
 /* Esconde a barra de rolagem (Chrome, Safari, Edge) */
 
-#designTexto::-webkit-scrollbar {
+.painel-texto::-webkit-scrollbar {
     display: none;
 }
 
 
-/* Título do personagem */
+/* Título */
 
-#designTitulo {
+.painel-titulo {
     color: #e78caf;
 
     font-family: sans-serif;
@@ -614,9 +616,9 @@ button:hover {
 }
 
 
-/* Texto do personagem */
+/* Texto */
 
-#designDescricao {
+.painel-descricao {
     color: #a77c8e;
 
     font-family: sans-serif;
@@ -633,7 +635,7 @@ button:hover {
 
 /* Animação: o texto aparece subindo de leve quando troca */
 
-#designTexto.animar > * {
+.painel-texto.animar > * {
     animation: surgir 0.4s ease;
 }
 
@@ -652,9 +654,7 @@ button:hover {
 
 /* Caixa da imagem: fixa no canto direito, com a altura toda da aba */
 
-/* Caixa da imagem: fixa no canto direito, com a altura toda da aba */
-
-#designViewer {
+.painel-viewer {
     flex: none;
     width: var(--design-largura);
 
@@ -666,13 +666,13 @@ button:hover {
 
     background-color: #fff0f6;
 
-
     box-sizing: border-box;
 }
 
-/* Imagem do design */
 
-#designImg {
+/* Imagem */
+
+.painel-img {
     display: block;
 
     width: 100%;
@@ -685,7 +685,7 @@ button:hover {
 
 /* Animação: a imagem entra deslizando da direita */
 
-#designImg.animar {
+.painel-img.animar {
     animation: deslizar 0.4s ease;
 }
 
@@ -776,19 +776,19 @@ button:hover {
         max-width: calc(2 * var(--pfp-largura) + var(--pfp-gap));
     }
 
-    /* Design Info's: botões em cima (rolagem horizontal), imagem embaixo */
+    /* Abas com painel: botões em cima (rolagem horizontal), imagem embaixo */
 
-    #designLayout {
+    .painel-layout {
         flex-direction: column;
     }
 
-    #designMenu {
+    .painel-menu {
         flex-direction: row;
         overflow-x: auto;
         overflow-y: hidden;
     }
 
-    #designViewer {
+    .painel-viewer {
         flex: 1;
         width: 100%;
         min-height: 0;
@@ -797,12 +797,12 @@ button:hover {
 
     /* No celular a rolagem é horizontal: sem degradê de cima e de baixo */
 
-    #designMenuWrap::before,
-    #designMenuWrap::after {
+    .painel-menu-wrap::before,
+    .painel-menu-wrap::after {
         display: none;
     }
 
-    #designTexto {
+    .painel-texto {
         flex: none;
         max-height: 30%;
     }
