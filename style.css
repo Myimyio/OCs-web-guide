@@ -1,0 +1,810 @@
+/* ========================================
+   FONTES
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+
+/* ========================================
+   VARIÁVEIS
+======================================== */
+
+:root {
+    /* Distância usada nas bordas da caixa branca e entre os elementos */
+    --espaco: 20px;
+
+    /* Tamanho das fotos na aba Characters */
+    --pfp-largura: 160px;
+    --pfp-altura: 200px;
+    --pfp-gap: 30px;
+}
+
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS DA PÁGINA
+======================================== */
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+
+/* ========================================
+   SITE PRINCIPAL
+======================================== */
+
+#site {
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: #ffe9f1;
+
+    width: 75vw;
+    height: 70vh;
+
+    box-sizing: border-box;
+
+    /* Nada de dentro pode ultrapassar esta caixa */
+    overflow: hidden;
+}
+
+
+/* ========================================
+   TÍTULO
+======================================== */
+
+#title {
+    font-family: 'Press Start 2P', cursive;
+    color: white;
+}
+
+
+/* ========================================
+   BOTÕES GERAIS
+======================================== */
+
+button {
+    background-color: #ffc3e2;
+
+    width: 160px;
+    padding: 12px 28px;
+
+    border: 2px solid white;
+    border-radius: 50px;
+
+    color: white;
+    font-weight: bold;
+
+    box-shadow: 0 3px 8px rgba(244, 114, 182, 0.4);
+
+    transition: 0.3s;
+}
+
+/* Efeito ao passar o mouse */
+
+button:hover {
+    background-color: #ffa8d3;
+    transform: translateY(-3px);
+}
+
+
+/* ========================================
+   MENU DE NAVEGAÇÃO
+======================================== */
+
+#menu {
+    display: flex;
+    gap: 10px;
+
+    width: 80%;
+
+    overflow-x: auto;
+    white-space: nowrap;
+
+    padding: 10px 5px;
+
+    flex-shrink: 0;
+
+    /* Esconde a barra de rolagem (Firefox e Edge/IE antigo) */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* Impede que os botões diminuam de tamanho */
+
+#menu button {
+    flex-shrink: 0;
+}
+
+/* Esconde a barra de rolagem (Chrome, Safari, Edge) */
+
+#menu::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* ========================================
+   ÁREA BRANCA DE CONTEÚDO
+======================================== */
+
+#conteudo {
+    width: 90%;
+
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    background-color: white;
+
+    /* Mesma distância em todas as bordas */
+    padding: var(--espaco);
+    border-radius: 15px;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+
+    /* Ocupa só o espaço que sobra dentro do #site */
+    flex: 1;
+    min-height: 0;
+
+    /* Permite que os filhos usem a altura/largura desta caixa (cqh, cqw) */
+    container-type: size;
+
+    /* Se o conteúdo for maior, rola dentro da caixa */
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Esconde a barra de rolagem (Firefox e Edge/IE antigo) */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* Esconde a barra de rolagem (Chrome, Safari, Edge) */
+
+#conteudo::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* ========================================
+   SISTEMA DE ABAS
+======================================== */
+
+/* Esconde todas as abas inicialmente */
+
+.aba {
+    display: none;
+}
+
+/* Mostra somente a aba selecionada */
+
+.aba.ativa {
+    display: block;
+}
+
+
+/* ========================================
+   ABA ME
+======================================== */
+
+#Me.ativa {
+    width: 100%;
+
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   PERFIL: ÍCONE + COLUNA DE INFORMAÇÕES
+======================================== */
+
+#profile {
+    display: flex;
+
+    /* Ícone e coluna alinhados pelo topo (mesma distância da borda) */
+    align-items: flex-start;
+
+    gap: var(--espaco);
+    width: 100%;
+
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+
+/* Ícone do perfil: largura fixa, altura acompanha a caixa branca */
+
+#icon {
+    object-fit: cover;
+
+    /* Largura fixa: não muda com o layout */
+    width: 200px;
+
+    /* Altura: ocupa toda a altura útil da caixa branca */
+    height: 100cqh;
+
+    box-sizing: border-box;
+
+    border-radius: 10px;
+    border: 2px solid white;
+    outline: 2px solid #ffd5e5;
+
+    box-shadow: 0 4px 15px rgba(244, 114, 182, 0.5);
+
+    /* Impede que o ícone seja comprimido pela coluna ao lado */
+    flex-shrink: 0;
+}
+
+
+/* Coluna da direita: apresentação em cima, redes embaixo */
+
+#profileInfo {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--espaco);
+
+    /* Ocupa o espaço restante ao lado do ícone */
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ========================================
+   CAIXA DE APRESENTAÇÃO
+======================================== */
+
+/* A altura se ajusta sozinha ao tamanho do conteúdo */
+
+#contentMe {
+    background-color: #fff0f6;
+
+    border: 2px solid white;
+    border-radius: 15px;
+
+    padding: 15px 20px;
+
+    box-shadow: 0 3px 10px rgba(244, 114, 182, 0.2);
+
+    min-width: 0;
+    box-sizing: border-box;
+
+    /* Quebra até palavras/links longos para não vazar */
+    overflow-wrap: anywhere;
+}
+
+
+/* Nome */
+
+#myName {
+    color: #e78caf;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+
+/* Apresentação */
+
+#myDescription {
+    color: #a77c8e;
+
+    font-family: sans-serif;
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+
+/* ========================================
+   BOTÕES DAS REDES SOCIAIS
+======================================== */
+
+#socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* Aparência dos botões sociais */
+
+.social-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 160px;
+    height: 40px;
+
+    background-color: #ffc3e2;
+
+    border: 2px solid white;
+    border-radius: 10px;
+
+    box-shadow: 0 3px 8px rgba(244, 114, 182, 0.4);
+
+    color: white;
+
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+
+/* Efeito ao passar o mouse */
+
+.social-button:hover {
+    background-color: #ffa8d3;
+    transform: translateY(-3px);
+}
+
+
+/* ========================================
+   ABA CHARACTERS
+======================================== */
+
+/* Centraliza título e texto da aba */
+
+#Characters h2,
+#Characters p {
+    text-align: center;
+}
+
+
+/* Cada categoria: título + grade de fotos */
+
+.categoria {
+    margin-top: calc(var(--espaco) * 1.5);
+}
+
+
+/* Título da categoria */
+
+.categoria h3 {
+    text-align: center;
+
+    color: #e78caf;
+    font-family: sans-serif;
+
+    margin: 0 0 var(--espaco);
+}
+
+
+/* Grade: até 4 por linha, todas as linhas centralizadas */
+
+.character-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: var(--pfp-gap);
+
+    /* Largura máxima de 4 fotos + 3 espaços, para manter 4 por linha */
+    max-width: calc(4 * var(--pfp-largura) + 3 * var(--pfp-gap));
+
+    /* Centraliza a grade dentro da caixa branca */
+    margin: 0 auto;
+}
+
+
+/* Cada foto de perfil */
+
+.pfp {
+    width: var(--pfp-largura);
+    height: var(--pfp-altura);
+
+    /* A borda fica dentro da largura definida */
+    box-sizing: border-box;
+
+    /* Impede que a foto seja espremida */
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+    border: 2px solid white;
+    outline: 2px solid #ffd5e5;
+
+    box-shadow: 0 4px 15px rgba(244, 114, 182, 0.5);
+
+    transition: 0.3s;
+}
+
+
+/* Efeito ao passar o mouse */
+
+.pfp:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(244, 114, 182, 0.7);
+}
+
+
+/* ========================================
+   ABAS COM PAINEL (AU'S E DESIGN INFO'S)
+   Botões à esquerda, texto no meio, imagem à direita
+======================================== */
+
+.aba-painel {
+    /* Largura da imagem fixa à direita */
+    --design-largura: 240px;
+}
+
+
+/* A aba ocupa exatamente a altura da caixa branca:
+   assim a caixa não rola, só a coluna de botões */
+
+.aba-painel.ativa {
+    height: 100cqh;
+}
+
+
+/* Botões à esquerda, texto no meio, imagem à direita */
+
+.painel-layout {
+    display: flex;
+    align-items: stretch;
+
+    gap: var(--espaco);
+    height: 100%;
+}
+
+
+/* Caixa por fora da coluna: segura os degradês fixos */
+
+.painel-menu-wrap {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+    flex-shrink: 0;
+
+    /* Arredonda as pontas e corta os degradês no mesmo formato */
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+
+/* Coluna de botões: única parte com rolagem */
+
+.painel-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    /* Ocupa a altura da caixa por fora e rola por dentro */
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+
+    padding: 5px;
+
+    /* Esconde a barra de rolagem (Firefox e Edge/IE antigo) */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* Esconde a barra de rolagem (Chrome, Safari, Edge) */
+
+.painel-menu::-webkit-scrollbar {
+    display: none;
+}
+
+/* Impede que os botões diminuam de tamanho */
+
+.painel-menu button {
+    flex-shrink: 0;
+}
+
+/* Botão que está aberto */
+
+.painel-menu button.selecionado {
+    background-color: #ffa8d3;
+}
+
+
+/* Degradês de rolagem: topo e base da coluna de botões */
+
+.painel-menu-wrap::before,
+.painel-menu-wrap::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+
+    height: 45px;
+
+    /* Não atrapalha o clique nos botões */
+    pointer-events: none;
+
+    /* Começam invisíveis */
+    opacity: 0;
+    transition: opacity 0.3s;
+
+    z-index: 1;
+}
+
+/* Degradê de cima (0.55 = opacidade: menor = mais transparente) */
+
+.painel-menu-wrap::before {
+    top: 0;
+    background: linear-gradient(to bottom, rgba(255, 168, 211, 0.55), transparent);
+}
+
+/* Degradê de baixo */
+
+.painel-menu-wrap::after {
+    bottom: 0;
+    background: linear-gradient(to top, rgba(255, 168, 211, 0.55), transparent);
+}
+
+/* Aparecem quando ainda há o que rolar naquela direção */
+
+.painel-menu-wrap.tem-topo::before {
+    opacity: 1;
+}
+
+.painel-menu-wrap.tem-base::after {
+    opacity: 1;
+}
+
+
+/* Texto no meio: ocupa o espaço entre os botões e a imagem */
+
+.painel-texto {
+    flex: 1;
+    min-width: 0;
+
+    background-color: #fff0f6;
+
+    border-radius: 15px;
+
+    padding: 15px 20px;
+
+    box-shadow: 0 3px 10px rgba(244, 114, 182, 0.2);
+
+    box-sizing: border-box;
+
+    /* Se o texto for grande, rola dentro da caixa */
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Quebra até palavras longas para não vazar */
+    overflow-wrap: anywhere;
+
+    /* Esconde a barra de rolagem (Firefox e Edge/IE antigo) */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* Esconde a barra de rolagem (Chrome, Safari, Edge) */
+
+.painel-texto::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* Título */
+
+.painel-titulo {
+    color: #e78caf;
+
+    font-family: sans-serif;
+    font-size: 22px;
+
+    margin: 0 0 12px;
+}
+
+
+/* Texto */
+
+.painel-descricao {
+    color: #a77c8e;
+
+    font-family: sans-serif;
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    margin: 0;
+
+    /* Respeita as quebras de linha (\n) do texto */
+    white-space: pre-line;
+}
+
+
+/* Animação: o texto aparece subindo de leve quando troca */
+
+.painel-texto.animar > * {
+    animation: surgir 0.4s ease;
+}
+
+@keyframes surgir {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Caixa da imagem: fixa no canto direito, com a altura toda da aba */
+
+.painel-viewer {
+    flex: none;
+    width: var(--design-largura);
+
+    /* Mantém a imagem encostada na direita */
+    margin-left: auto;
+
+    /* Corta o que sair da caixa durante a animação */
+    overflow: hidden;
+
+    background-color: #fff0f6;
+
+    box-sizing: border-box;
+}
+
+
+/* Imagem */
+
+.painel-img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    /* contain mostra a imagem inteira; troque por cover para preencher a caixa */
+    object-fit: contain;
+}
+
+
+/* Animação: a imagem entra deslizando da direita */
+
+.painel-img.animar {
+    animation: deslizar 0.4s ease;
+}
+
+@keyframes deslizar {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* ========================================
+   IMAGEM DE FUNDO
+======================================== */
+
+#site-background {
+    position: absolute;
+    top: 0;
+
+    width: 100vw;
+    height: 40vh;
+
+    object-fit: cover;
+}
+
+
+/* Gradiente sobre a imagem */
+
+#gradient {
+    position: absolute;
+    top: 0;
+
+    width: 100vw;
+    height: 40vh;
+
+    background: linear-gradient(to bottom, transparent, white);
+
+    /* Permite clicar nos elementos que estão atrás */
+    pointer-events: none;
+}
+
+
+/* ========================================
+   TELAS MENORES
+======================================== */
+
+@media (max-width: 768px) {
+
+    :root {
+        --espaco: 15px;
+        --pfp-gap: 15px;
+    }
+
+    /* Esconde as redes sociais */
+
+    #socials {
+        display: none;
+    }
+
+    /* Coloca o ícone acima da apresentação, centralizado */
+
+    #profile {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Ícone com tamanho fixo no celular */
+
+    #icon {
+        width: 150px;
+        height: 150px;
+    }
+
+    /* A coluna ocupa toda a largura */
+
+    #profileInfo {
+        width: 100%;
+    }
+
+    /* Characters: 2 fotos por linha */
+
+    .character-grid {
+        max-width: calc(2 * var(--pfp-largura) + var(--pfp-gap));
+    }
+
+    /* Abas com painel: botões em cima (rolagem horizontal), imagem embaixo */
+
+    .painel-layout {
+        flex-direction: column;
+    }
+
+    .painel-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .painel-viewer {
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+        margin-left: 0;
+    }
+
+    /* No celular a rolagem é horizontal: sem degradê de cima e de baixo */
+
+    .painel-menu-wrap::before,
+    .painel-menu-wrap::after {
+        display: none;
+    }
+
+    .painel-texto {
+        flex: none;
+        max-height: 30%;
+    }
+
+}
